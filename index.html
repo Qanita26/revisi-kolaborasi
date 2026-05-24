@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio Qanita</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fff6fa;
+    color:#222;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+    width:100%;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,246,250,0.95);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    font-size:35px;
+    font-weight:700;
+    color:#ff3f8e;
+}
+
+nav a{
+    margin-left:35px;
+    text-decoration:none;
+    color:#222;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#ff3f8e;
+}
+
+/* HERO */
+.hero{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:30px 8%;
+    gap:50px;
+}
+
+.hero-text{
+    width:50%;
+    animation:fadeLeft 1s ease;
+}
+
+.hero-text h1{
+    font-size:75px;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.hero-text span{
+    color:#ff4b97;
+}
+
+.hero-text p{
+    font-size:28px;
+    margin-bottom:35px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 30px;
+    background:linear-gradient(45deg,#ff4b97,#ff75b3);
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:600;
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+.hero-image{
+    width:400px;
+    height:400px;
+    border-radius:50%;
+    overflow:hidden;
+    border:10px solid #ff75b3;
+    animation:float 3s ease-in-out infinite;
+}
+
+.hero-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ABOUT */
+.about{
+    padding:100px 8%;
+    display:flex;
+    align-items:center;
+    gap:50px;
+}
+
+.about img{
+    width:320px;
+    border-radius:20px;
+}
+
+.about-text{
+    max-width:600px;
+}
+
+.title{
+    font-size:40px;
+    color:#ff4b97;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+/* SKILLS */
+.skills{
+    padding:100px 8%;
+}
+
+.skills h2{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:45px;
+}
+
+.skill-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.skill-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.skill-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.progress{
+    width:100%;
+    height:12px;
+    background:#ffd6e8;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    background:linear-gradient(45deg,#ff4b97,#ff75b3);
+}
+
+/* PROJECT */
+.landing{
+    padding:100px 8%;
+    text-align:center;
+}
+
+.landing h2{
+    font-size:45px;
+    margin-bottom:50px;
+    color:#ff4b97;
+}
+
+.landing-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.project{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.project:hover{
+    transform:translateY(-10px);
+}
+
+.project img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.project-content{
+    padding:20px;
+}
+
+.project-content h3{
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+footer{
+    background:#ffd9ea;
+    padding:40px;
+    text-align:center;
+}
+
+footer h3{
+    margin-bottom:10px;
+}
+
+/* ANIMATION */
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeLeft{
+    from{
+        opacity:0;
+        transform:translateX(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+    }
+
+    .hero-text{
+        width:100%;
+    }
+
+    .hero-text h1{
+        font-size:50px;
+    }
+
+    .about{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    nav{
+        display:none;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">PORTOFOLIO</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#project">Projects</a>
+        <a href="#footer">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>Haii, aku <span>Qanita</span></h1>
+
+        <a href="#project" class="btn">
+            Lihat Proyek
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="fotoku.jpg" alt="">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <img src="fotoku.jpg" alt="">
+
+    <div class="about-text">
+
+        <h2 class="title">Tentang Saya</h2>
+
+        <p>
+            Halo! Saya Qanita, siswi kelas 10 PPLG 3
+            yang memiliki minat dalam dunia teknologi,
+            desain, dan pengembangan website.
+        </p>
+
+        <p>
+            Saya suka belajar hal baru dan membuat
+            tampilan website yang menarik dan modern.
+        </p>
+
+        <a href="about me.html" class="btn">
+            Selengkapnya
+        </a>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+
+    <h2>Keahlian</h2>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+
+            <div class="skill-top">
+                <h3>HTML</h3>
+                <span>85%</span>
+            </div>
+
+            <div class="progress">
+                <span style="width:85%"></span>
+            </div>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-top">
+                <h3>CSS</h3>
+                <span>75%</span>
+            </div>
+
+            <div class="progress">
+                <span style="width:75%"></span>
+            </div>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-top">
+                <h3>JavaScript</h3>
+                <span>60%</span>
+            </div>
+
+            <div class="progress">
+                <span style="width:60%"></span>
+            </div>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-top">
+                <h3>Figma</h3>
+                <span>70%</span>
+            </div>
+
+            <div class="progress">
+                <span style="width:70%"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECT -->
+<section class="landing" id="project">
+
+    <h2>Landing Page</h2>
+
+    <div class="landing-box">
+
+        <div class="project">
+
+            <img src="ss an sekolah.jpg" alt="">
+
+            <div class="project-content">
+
+                <h3>Sistem Manajemen Siswa</h3>
+
+                                <div class="mt-auto text-end">
+                <a href="tgs 2.html" class="btn btn-outline-primary btn-sm px-3 rounded-pill">buka &rarr;</a
+            </div>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="project">
+
+            <img src="ss an alam.jpg" alt="">
+
+            <div class="project-content">
+
+                <h3>Website Edukasi Untuk Perubahan</h3>
+
+                
+                <div class="mt-auto text-end">
+                <a href="tgs 3.html" class="btn btn-outline-primary btn-sm px-3 rounded-pill">buka &rarr;</a
+            </div>
+
+            </div>
+
+        </div>
+
+        <div class="project">
+
+            <img src="ss an tgs 4.jpg" alt="">
+
+            <div class="project-content">
+
+                <h3>Website Peralatan Rumah</h3>
+
+                <div class="mt-auto text-end">
+                <a href="tgs 4.html" class="btn btn-outline-primary btn-sm px-3 rounded-pill">buka &rarr;</a
+            </div>
+
+
+            </div>
+
+        </div>
+
+        <div class="project">
+
+            <img src="ss an tgs 5.jpg" alt="">
+
+            <div class="project-content">
+
+                <h3>Landing Page Furniture</h3>
+<div class="mt-auto text-end">
+                <a href="tgs 5.html" class="btn btn-outline-primary btn-sm px-3 rounded-pill">buka &rarr;</a
+            </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+
+    <h3>qanita@example.com</h3>
+    <h3>• Salatiga, Indonesia</h3>
+    <h3>• 0812-3456-7890</h3>
+
+    <p>© 2025 Qanita. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
